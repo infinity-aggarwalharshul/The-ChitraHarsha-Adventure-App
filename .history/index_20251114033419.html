@@ -1,0 +1,1006 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChitraHarsha Sāhasa - Hi-Tech Adventure Gear</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+   
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+            scroll-behavior: smooth;
+        }
+       
+        /* Custom "glowing" effect using the theme's green */
+        .glowing-text {
+            text-shadow: 0 0 8px theme('colors.emerald.500'), 0 0 20px theme('colors.emerald.700');
+        }
+       
+        .glowing-border {
+            box-shadow: 0 0 15px 0 theme('colors.emerald.600');
+        }
+
+        .glowing-border-hover:hover {
+            box-shadow: 0 0 20px 2px theme('colors.emerald.500');
+        }
+       
+        /* Subtle pulse animation for CTA */
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px 2px theme('colors.emerald.500');
+            }
+            50% {
+                box-shadow: 0 0 25px 5px theme('colors.emerald.600');
+            }
+        }
+       
+        .pulse-glow-btn {
+            animation: pulse-glow 2.5s infinite;
+        }
+
+        /* Lightning/Moving background effect */
+        .hero-bg {
+            background: linear-gradient(-45deg, #0a0a0a, #05190e, #0a0a0a, #022c14);
+            background-size: 400% 400%;
+            animation: gradient-move 15s ease infinite;
+        }
+
+        @keyframes gradient-move {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Custom styles for FAQ accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        /* Custom styles for modal content */
+        .prose-custom p {
+            margin-bottom: 1.25rem; /* Adds spacing between paragraphs */
+        }
+        .prose-custom h3 {
+            color: theme('colors.emerald.300');
+            margin-bottom: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        .prose-custom ul {
+            margin-left: 1.25rem;
+            list-style-type: disc;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header / Navigation -->
+    <header class="bg-black/70 backdrop-blur-md sticky top-0 z-50 border-b border-emerald-900/50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold text-emerald-400 glowing-text">
+                ChitraHarsha Sāhasa
+            </a>
+           
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#home" class="text-neutral-300 hover:text-emerald-400 transition-colors duration-300">Home</a>
+                <a href="#about" class="text-neutral-300 hover:text-emerald-400 transition-colors duration-300">About</a>
+                <a href="#categories" class="text-neutral-300 hover:text-emerald-400 transition-colors duration-300">Gear Categories</a>
+                <a href="#tech" class="text-neutral-300 hover:text-emerald-400 transition-colors duration-300">Our Tech</a>
+                <a href="#blog" class="text-neutral-300 hover:text-emerald-400 transition-colors duration-300">Blog</a>
+                <a href="#contact" class="text-neutral-300 hover:text-emerald-400 transition-colors duration-300">Contact</a>
+            </div>
+           
+            <!-- Login / Guest Buttons -->
+            <div class="hidden md:flex items-center space-x-3">
+                <button id="guest-btn" class="text-neutral-300 hover:text-white px-4 py-2 rounded-lg transition-colors duration-300">Guest Mode</button>
+                <button id="login-btn" class="bg-emerald-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-emerald-500 transition-all duration-300 glowing-border-hover shadow-lg shadow-emerald-600/30">
+                    Login / Register
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button (Icon) -->
+            <div class="md:hidden">
+                <button class="text-neutral-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero-bg py-24 md:py-32 lg:py-40 text-center relative overflow-hidden">
+            <div class="container mx-auto px-6 relative z-10">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6">
+                    The Future of Adventure.
+                    <span class="block text-emerald-400 glowing-text mt-2">Sustainable. Intelligent. Made in India.</span>
+                </h1>
+                <p class="text-lg md:text-xl text-neutral-300 max-w-3xl mx-auto mb-10">
+                    AI-Powered Tools & Gadgets for Paragliding, Scuba Diving, Hill Climbing, River Rafting, and Boating.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button class="bg-emerald-600 text-white px-8 py-3 rounded-lg font-semibold text-lg hover:bg-emerald-500 transition-all duration-300 pulse-glow-btn">
+                        Explore Hi-Tech Gear
+                    </button>
+                    <button class="bg-neutral-800/50 backdrop-blur-sm text-neutral-200 px-8 py-3 rounded-lg font-semibold text-lg border border-neutral-700 hover:bg-neutral-700 transition-all duration-300">
+                        View Freemium Plans
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-20 md:py-28 bg-neutral-950">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">About ChitraHarsha Sāhasa</h2>
+                    <p class="text-lg text-emerald-400 glowing-text mb-8">Pioneering India's Adventure-Tech Revolution</p>
+                    <div class="space-y-6 text-neutral-300 text-left md:text-lg">
+                        <p>
+                            ChitraHarsha Sāhasa was born from a vision: to merge the thrill of extreme adventure with the power of next-generation technology. We are a "Made in India" enterprise dedicated to creating the world's most advanced, safe, and sustainable tools for adventurers. Our products are not just gadgets; they are intelligent companions for paragliding, hill climbing, scuba diving, and more.
+                        </p>
+                        <p>
+                            We are integrating the full power of modern tech, including advanced **AI/ML models** and **NLP-driven** assistants. Our platform is fully dynamic, with **auto-updating AI/ML modules** fed by the latest global data, ensuring it's always 'future-ready'. Our commitment is to be "ready for commercial use" by embedding high-level security in everything we do. This includes proactive **dark web monitoring**, **malware and phishing protection**, and a **highly Blockchain management system** to ensure your data and gear are secure, all while strictly adhering to the rules and regulations of the Government of India.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- "Green Resources" Section -->
+        <section id="green" class="py-20 md:py-28 bg-black">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Adventure with a Conscience</h2>
+                <p class="text-emerald-400 glowing-text text-lg mb-12">Pioneering 'Green Resource' Development</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <!-- Feature Card 1 -->
+                    <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800 transition-all duration-300 glowing-border-hover">
+                        <svg class="w-12 h-12 text-emerald-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343m11.314 11.314a8 8 0 00-11.314-11.314m11.314 11.314L6.343 7.343"></path><path d="M12 22a10 10 0 110-20 10 10 0 010 20z"></path></svg>
+                        <h3 class="text-xl font-semibold text-white mb-2">Sustainable Materials</h3>
+                        <p class="text-neutral-400">Our gear is crafted from recycled and bio-composite materials, reducing environmental impact without compromising performance.</p>
+                    </div>
+                    <!-- Feature Card 2 -->
+                    <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800 transition-all duration-300 glowing-border-hover">
+                        <svg class="w-12 h-12 text-emerald-500 mx-auto mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
+                        <h3 class="text-xl font-semibold text-white mb-2">Eco-Friendly Tech</h3>
+                        <p class="text-neutral-400">We utilize renewable energy in our manufacturing and develop low-power, high-efficiency electronic gadgets.</p>
+                    </div>
+                    <!-- Feature Card 3 -->
+                    <div class="bg-neutral-900 p-6 rounded-xl border border-neutral-800 transition-all duration-300 glowing-border-hover">
+                        <svg class="w-12 h-12 text-emerald-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <h3 class="text-xl font-semibold text-white mb-2">Long-Cycle Lifespan</h3>
+                        <p class="text-neutral-400">Our products are built for durability and modular repair, fighting planned obsolescence and reducing waste.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gear Categories Section -->
+        <section id="categories" class="py-20 md:py-28 bg-neutral-950">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-12">All-Rounder Adventure Tech</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Category Card 1 -->
+                    <div class="bg-neutral-900 rounded-xl overflow-hidden border border-emerald-900/50 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-600/20 hover:-translate-y-1">
+                        <div class="p-6">
+                            <svg class="w-12 h-12 text-emerald-400 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12.75 3.03v.568c0 .334.148.65.405.864l1.068.89c.442.369.535 1.01.216 1.49l-.51.766a2.25 2.25 0 01-1.161.886l-.143.048a1.107 1.107 0 00-.57 1.664l.143.429a1.125 1.125 0 00.97.744h.044c.49 0 .906-.374.956-.864l.01-.12v-.007a.938.938 0 01.938-.938h.004c.49 0 .907.374.957.864l.01.12v.007a.938.938 0 01-.938.938h-.004a1.125 1.125 0 00-.97.744l-.143.429a1.107 1.107 0 00.57 1.664l.143.048c.414.138.86.06.1161-.886l.51-.766c.319-.48.226-1.121-.216-1.49l-1.068-.89a1.125 1.125 0 01-.405-.864v-.568c0-.334-.148-.65-.405-.864l-1.068-.89c-.442-.369-.535-1.01-.216-1.49l.51-.766a2.25 2.25 0 011.161-.886l.143-.048a1.107 1.107 0 00.57-1.664l-.143-.429a1.125 1.125 0 00-.97-.744h-.044a.938.938 0 01-.956-.864l-.01-.12v-.007a.938.938 0 01.938-.938h.004a1.125 1.125 0 00.97-.744l.143-.429a1.107 1.107 0 00-.57-1.664l-.143-.048a2.25 2.25 0 01-1.161-.886l-.51-.766c-.319-.48-.226-1.121-.216-1.49l1.068-.89c.257-.214.405-.53.405-.864v-.568a1.125 1.125 0 00-2.25 0z" /></svg>
+                            <h3 class="text-xl font-semibold text-white mb-2">Paragliding & Parachute</h3>
+                            <p class="text-neutral-400 text-sm">Smart variometers, AI-assisted reserve deployment, and lightweight, durable canopies.</p>
+                        </div>
+                    </div>
+                    <!-- Category Card 2 -->
+                    <div class="bg-neutral-900 rounded-xl overflow-hidden border border-emerald-900/50 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-600/20 hover:-translate-y-1">
+                        <div class="p-6">
+                            <svg class="w-12 h-12 text-emerald-400 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
+                            <h3 class="text-xl font-semibold text-white mb-2">Hill Climbing</h3>
+                            <p class="text-neutral-400 text-sm">Bio-metric feedback harnesses, smart-anchors, and AI-powered route planning devices.</p>
+                        </div>
+                    </div>
+                    <!-- Category Card 3 -->
+                    <div class="bg-neutral-900 rounded-xl overflow-hidden border border-emerald-900/50 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-600/20 hover:-translate-y-1">
+                        <div class="p-6">
+                            <svg class="w-12 h-12 text-emerald-400 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>
+                            <h3 class="text-xl font-semibold text-white mb-2">River Rafting & Boating</h3>
+                            <p class="text-neutral-400 text-sm">NLP-powered navigation guides, sonar-based hazard detection, and self-inflating smart-rafts.</p>
+                        </div>
+                    </div>
+                    <!-- Category Card 4 -->
+                    <div class="bg-neutral-900 rounded-xl overflow-hidden border border-emerald-900/50 transition-all duration-300 hover:shadow-xl hover:shadow-emerald-600/20 hover:-translate-y-1">
+                        <div class="p-6">
+                            <svg class="w-12 h-12 text-emerald-400 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c.24 0 .468-.02.69-.057M12 21c-.24 0-.468-.02-.69-.057m0 0a9.004 9.004 0 00-8.026-6.69m8.026 6.69a9.004 9.004 0 018.026-6.69m0 0c.24 0 .468.02.69.057m0 0c-.24 0-.468.02-.69-.057m0 0a8.97 8.97 0 01-1.364-3.642m1.364 3.642a8.97 8.97 0 001.364-3.642m-1.364 3.642a8.97 8.97 0 01-1.364 3.642m1.364 3.642a8.97 8.97 0 001.364 3.642M3.102 11.364a8.968 8.968 0 011.364-3.642m0 0a8.968 8.968 0 00-1.364 3.642m1.364-3.642a8.968 8.968 0 011.364 3.642m0 0a8.968 8.968 0 00-1.364 3.642m17.796-3.642a8.968 8.968 0 01-1.364 3.642m0 0a8.968 8.968 0 001.364-3.642m-1.364 3.642a8.968 8.968 0 01-1.364-3.642m0 0a8.968 8.968 0 001.364 3.642m-3.102 3.642a8.968 8.968 0 01-1.364-3.642m0 0a8.968 8.968 0 001.364 3.642m-1.364-3.642a8.968 8.968 0 01-1.364 3.642m0 0a8.968 8.968 0 001.364 3.642" /></svg>
+                            <h3 class="text-xl font-semibold text-white mb-2">Scuba Diving</h3>
+                            <p class="text-neutral-400 text-sm">Smart-masks with HUD, AI-powered decompression calculators, and multi-language dive computers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- "World's Most Powerful Features" Section (UPDATED) -->
+        <section id="tech" class="py-20 md:py-28 bg-black">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">World's Most Powerful Features</h2>
+                    <p class="text-emerald-400 glowing-text text-lg">AI-Driven, Quantum-Secure, and Built for Scale.</p>
+                </div>
+               
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Tech Feature 1 -->
+                    <div class="bg-neutral-900 p-8 rounded-xl border border-neutral-800 text-center flex flex-col">
+                        <svg class="w-12 h-12 text-emerald-500 mx-auto mb-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-7.5-6h7.5" /></svg>
+                        <h3 class="text-xl font-semibold text-white mb-2">AI Safety Assistant</h3>
+                        <p class="text-neutral-400 flex-grow">A Gemini-like interactive AI that provides real-time weather, safety alerts, and technique guidance. (NLP-enabled)</p>
+                    </div>
+                    <!-- Tech Feature 2 -->
+                    <div class="bg-neutral-900 p-8 rounded-xl border border-neutral-800 text-center flex flex-col">
+                        <svg class="w-12 h-12 text-emerald-500 mx-auto mb-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" /></svg>
+                        <h3 class="text-xl font-semibold text-white mb-2">Visual Scan & Identify</h3>
+                        <p class="text-neutral-400 flex-grow">Our "Lens-like" feature lets you scan gear, terrain, or wildlife for instant information and safety data.</p>
+                    </div>
+                    <!-- Tech Feature 3 -->
+                    <div class="bg-neutral-900 p-8 rounded-xl border border-neutral-800 text-center flex flex-col">
+                        <svg class="w-12 h-12 text-emerald-500 mx-auto mb-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.623 0-1.662-.36-3.212-1.025-4.571A11.959 11.959 0 0112 2.764z" /></svg>
+                        <h3 class="text-xl font-semibold text-white mb-2">Quantum-Level Security</h3>
+                        <p class="text-neutral-400 flex-grow">Highly Blockchain Management, Dark Web Monitoring, and Quantum-level encryption protect your data 24/7.</p>
+                    </div>
+                    <!-- NEW Tech Feature 4 -->
+                    <div class="bg-neutral-900 p-8 rounded-xl border border-neutral-800 text-center flex flex-col">
+                        <svg class="w-12 h-12 text-emerald-500 mx-auto mb-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v18h16.5V3H3.75zM21 9H3m18 6H3m-3.75-9h16.5M3 15h16.5" /></svg>
+                        <h3 class="text-xl font-semibold text-white mb-2">Quantum-Scale Data & Speed</h3>
+                        <p class="text-neutral-400 flex-grow">Built on a 10 Trillion SQL Support architecture. Our innovative data compression makes the platform lightning-fast, light, and powerful.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: "IdeaLab" Section -->
+        <section id="idealab" class="py-20 md:py-28 bg-neutral-950">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">ChitraHarsha Sāhasa IdeaLab</h2>
+                    <p class="text-emerald-400 glowing-text text-lg">Test Your Novelty. (Premium Feature)</p>
+                    <p class="text-neutral-300 mt-4 max-w-2xl mx-auto">Our innovative AI, powered by Google-scale databases, analyzes your idea for novelty, patentability, and its potential to transform lives globally. (This is a conceptual demo).</p>
+                </div>
+               
+                <div class="bg-neutral-900 p-8 rounded-xl border border-emerald-900/50 shadow-xl shadow-emerald-900/20">
+                    <div class="space-y-6">
+                        <div>
+                            <label for="idea-text" class="block text-sm font-medium text-neutral-300 mb-2">Enter your innovative idea:</label>
+                            <textarea id="idea-text" rows="6" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="e.g., 'A self-healing, biodegradable parachute canopy using mycelium networks...'"></textarea>
+                        </div>
+                        <button class="w-full bg-emerald-600 text-white px-8 py-3 rounded-lg font-semibold text-lg hover:bg-emerald-500 transition-all duration-300 pulse-glow-btn flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                            Analyze Novelty & Patentability (Premium)
+                        </button>
+                        <div>
+                            <p class="text-sm font-medium text-neutral-300 mb-2">Analysis Results:</p>
+                            <div class="w-full bg-neutral-800 border border-neutral-700 text-neutral-400 rounded-lg px-4 py-3 min-h-[100px]">
+                                <p>Analysis results from our AI and Google-scale database search will appear here...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Currency Conversion Section -->
+        <section id="currency-converter" class="py-20 md:py-28 bg-black">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Live Currency & Crypto Tracking</h2>
+                    <p class="text-neutral-300">Live monitoring for global currencies and our own CHC token, as requested in your brief.</p>
+                </div>
+                <div class="bg-neutral-900 p-8 rounded-xl border border-emerald-900/50 shadow-xl shadow-emerald-900/20">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+                        <!-- Amount -->
+                        <div>
+                            <label for="conv-amount" class="block text-sm font-medium text-neutral-300 mb-2">Amount</label>
+                            <input type="number" id="conv-amount" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="100.00" value="100">
+                        </div>
+                        <!-- From Currency -->
+                        <div>
+                            <label for="conv-from" class="block text-sm font-medium text-neutral-300 mb-2">From</label>
+                            <select id="conv-from" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="INR">INR (Indian Rupee)</option>
+                                <option value="USD" selected>USD (US Dollar)</option>
+                                <option value="EUR">EUR (Euro)</option>
+                                <option value="CHC">CHC (ChitraHarsha Crypto)</option>
+                            </select>
+                        </div>
+                        <!-- To Currency -->
+                        <div>
+                            <label for="conv-to" class="block text-sm font-medium text-neutral-300 mb-2">To</label>
+                            <select id="conv-to" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="INR" selected>INR (Indian Rupee)</option>
+                                <option value="USD">USD (US Dollar)</option>
+                                <option value="EUR">EUR (Euro)</option>
+                                <option value="CHC">CHC (ChitraHarsha Crypto)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Result -->
+                    <div class="mt-8 text-center">
+                        <p class="text-neutral-400 text-lg mb-2">Converted Amount:</p>
+                        <p id="conv-result" class="text-4xl font-bold text-emerald-400 glowing-text">8350.00 INR</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- "Made in India" & Compliance Section -->
+        <section id="made-in-india" class="py-20 md:py-28 bg-neutral-950">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/2 text-center md:text-left">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Proudly <span class="text-emerald-400 glowing-text">Made in India.</span><br>Globally Compliant.</h2>
+                        <p class="text-lg text-neutral-300 mb-6">
+                            ChitraHarsha Sāhasa is built in India, for the world. Our platform and products are engineered to be "future-ready" and "ready for commercial use," strictly adhering to all Indian Government rules and policies.
+                        </p>
+                        <p class="text-neutral-400 bg-neutral-900 border border-emerald-900/50 p-4 rounded-lg">
+                            We operate in full compliance with the <strong class="text-emerald-300">National Strategy for Adventure Tourism</strong> and the <strong class="text-emerald-300">Indian Adventure Tourism Guidelines</strong> set by the Ministry of Tourism, ensuring the highest standards of safety and quality.
+                        </p>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center">
+                        <!-- "Made in India" Lion SVG -->
+                        <svg class="w-64 h-64 text-emerald-500" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2ZM12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM12 6C12.5523 6 13 6.44772 13 7V11C13 11.5523 12.5523 12 12 12C11.4477 12 11 11.5523 11 11V7C11 6.44772 11.4477 6 12 6ZM11 14C11 13.4477 11.4477 13 12 13C12.5523 13 13 13.4477 13 14V17C13 17.5523 12.5523 18 12 18C11.4477 18 11 17.5523 11 17V14Z" fill="url(#grad1)"/>
+                            <defs>
+                              <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="theme('colors.emerald.400')" />
+                                <stop offset="100%" stop-color="theme('colors.emerald.600')" />
+                              </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Freemium / Pricing Section (UPDATED) -->
+        <section id="pricing" class="py-20 md:py-28 bg-black">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Choose Your Adventure Plan</h2>
+                    <p class="text-neutral-300 max-w-2xl mx-auto">From casual explorers to professional enterprise teams, we have a plan built on our "Freemium" model.</p>
+                </div>
+               
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Plan 1: Freemium -->
+                    <div class="bg-neutral-900 p-8 rounded-xl border border-neutral-800 flex flex-col">
+                        <h3 class="text-2xl font-semibold text-emerald-400 mb-2">Freemium</h3>
+                        <p class="text-4xl font-bold text-white mb-4">₹0 <span class="text-lg font-normal text-neutral-400">/ lifetime</span></p>
+                        <p class="text-neutral-400 mb-6 min-h-[48px]">Basic AI trip planning and community access.</p>
+                        <ul class="space-y-3 text-neutral-300 mb-8 flex-grow">
+                            <li class="flex items-center"><span class="text-emerald-500 mr-2">✔</span>Community Forums</li>
+                            <li class="flex items-center"><span class="text-emerald-500 mr-2">✔</span>Basic AI Planner</li>
+                            <li class="flex items-center"><span class="text-emerald-500 mr-2">✔</span>Guest Mode Access</li>
+                            <li class="flex items-center text-neutral-500"><span class="mr-2">✘</span>Live AI Safety Assistant</li>
+                            <li class="flex items-center text-neutral-500"><span class="mr-2">✘</span>IdeaLab Novelty Engine</li>
+                        </ul>
+                        <button class="w-full bg-neutral-800 text-neutral-200 py-3 rounded-lg font-semibold hover:bg-neutral-700 transition-colors duration-300">Get Started</button>
+                    </div>
+                   
+                    <!-- Plan 2: Explorer (POPULAR) -->
+                    <div class="bg-neutral-900 p-8 rounded-xl border-2 border-emerald-500 flex flex-col glowing-border relative">
+                        <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-emerald-500 text-black px-4 py-1 rounded-full text-sm font-bold">POPULAR</span>
+                        <h3 class="text-2xl font-semibold text-emerald-300 mb-2">Explorer</h3>
+                        <p class="text-4xl font-bold text-white mb-4">₹999 <span class="text-lg font-normal text-neutral-400">/ month</span></p>
+                        <p class="text-neutral-400 mb-6 min-h-[48px]">All Hi-Tech features, including AI Assistant and Visual Scan.</p>
+                        <ul class="space-y-3 text-neutral-300 mb-8 flex-grow">
+                            <li class="flex items-center"><span class="text-emerald-500 mr-2">✔</span>Everything in Freemium</li>
+                            <li class="flex items-center"><span class="text-emerald-500 mr-2">✔</span>Live AI Safety Assistant</li>
+                            <li class="flex items-center"><span class="text-emerald-500 mr-2">✔</span>Visual Scan & Identify</li>
+                            <li class="flex items-center"><span class="text-emerald-500 mr-2">✔</span>Blockchain Gear Log</li>
+                            <li class="flex items-center"><span class="text-emerald-500 mr-2">✔</span>IdeaLab Novelty Engine</li>
+                        </ul>
+                        <button class="w-full bg-emerald-600 text-white py-3 rounded-lg font-semibold hover:bg-emerald-500 transition-colors duration-300">Choose Explorer</button>
+                    </div>
+
+                    <!-- Plan 3: Enterprise -->
+                    <div class="bg-neutral-900 p-8 rounded-xl border border-neutral-800 flex flex-col">
+                        <h3 class="text-2xl font-semibold text-emerald-400 mb-2">Enterprise</h3>
+                        <p class="text-4xl font-bold text-white mb-4">Custom</p>
+                        <p class="text-neutral-400 mb-6 min-h-[48px]">For professional teams, tour operators, and government bodies.</p>
+                        <ul class="space-y-3 text-neutral-300 mb-8 flex-grow">
+                            <li class="flex items-center"><span class="text-emerald-500 mr-2">✔</span>Everything in Explorer</li>
+                            <li class="flex items-center"><span class="text-emerald-500 mr-2">✔</span>Fleet Management</li>
+                            <li class="flex items-center"><span class="text-emerald-500 mr-2">✔</span>Advanced Compliance Reporting</li>
+                            <li class="flex items-center"><span class="text-emerald-500 mr-2">✔</span>10 Trillion SQL Support</li>
+                        </ul>
+                        <button class="w-full bg-neutral-800 text-neutral-200 py-3 rounded-lg font-semibold hover:bg-neutral-700 transition-colors duration-300">Contact Sales</button>
+                    </div>
+                </div>
+
+                <!-- Payment Options -->
+                <div class="text-center mt-12">
+                    <p class="text-neutral-400 text-sm">We accept:</p>
+                    <div class="flex justify-center items-center gap-6 mt-4">
+                        <div class="flex items-center gap-2 text-white font-semibold">
+                            <!-- UPI Icon -->
+                            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8.003 10.5h1.498v3H8.003v-3zm4.5 0h1.498v3h-1.498v-3zm4.5 0h1.498v3h-1.498v-3zM12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"></path></svg>
+                            The ChitraHarsha VPK Pay (UPI)
+                        </div>
+                        <div class="flex items-center gap-2 text-white font-semibold">
+                            <!-- Crypto Icon -->
+                            <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"></M14 11.5c0-1.002-.623-1.84-1.5-2.213V7h-1v2.213C10.623 9.66 10 10.498 10 11.5c0 .011 0 .022.001.033L10 11.533V12.5c0 1.002.623 1.84 1.5 2.213V17h1v-2.213c.877-.373 1.5-1.211 1.5-2.213v-.033l.001-.033V11.5zM12 13.5c-.827 0-1.5-.673-1.5-1.5s.673-1.5 1.5-1.5 1.5.673 1.5 1.5-.673 1.5-1.5 1.5z"></path></svg>
+                            CHC Cryptocurrency
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section (UPDATED) -->
+        <section id="blog" class="py-20 md:py-28 bg-neutral-950">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">From the Blog</h2>
+                    <p class="text-neutral-300">Guides, News, and SEO-Ranked Strategies</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Blog Post 1 -->
+                    <div class="bg-neutral-900 rounded-lg overflow-hidden border border-neutral-800 group">
+                        <div class="h-48 bg-emerald-800 flex items-center justify-center text-emerald-300">
+                            <span class="text-sm">(Realistic Image Placeholder)</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-sm text-emerald-400 mb-2">Green Tech & SEO</p>
+                            <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-emerald-300 transition-colors">The Ultimate Guide to Green Adventure Tech in 2025</h3>
+                            <button id="blog-post-1-btn" class="font-medium text-emerald-500 hover:text-emerald-400 transition-colors">Read More &rarr;</button>
+                        </div>
+                    </div>
+                    <!-- Blog Post 2 -->
+                    <div class="bg-neutral-900 rounded-lg overflow-hidden border border-neutral-800 group">
+                        <div class="h-48 bg-emerald-800 flex items-center justify-center text-emerald-300">
+                            <span class="text-sm">(Realistic Image Placeholder)</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-sm text-emerald-400 mb-2">Safety & AI</p>
+                            <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-emerald-300 transition-colors">A Deep Dive into our AI-Powered Decompression Algorithm</h3>
+                            <a href="#" class="font-medium text-emerald-500 hover:text-emerald-400 transition-colors">Read More &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- Blog Post 3 -->
+                    <div class="bg-neutral-900 rounded-lg overflow-hidden border border-neutral-800 group">
+                        <div class="h-48 bg-emerald-800 flex items-center justify-center text-emerald-300">
+                            <span class="text-sm">(Realistic Image Placeholder)</span>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-sm text-emerald-400 mb-2">Made in India</p>
+                            <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-emerald-300 transition-colors">Navigating Indian Adventure Tourism Guidelines: A Guide for Operators</h3>
+                            <a href="#" class="font-medium text-emerald-500 hover:text-emerald-400 transition-colors">Read More &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+       
+        <!-- FAQs Section (UPDATED) -->
+        <section id="faq" class="py-20 md:py-28 bg-black">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                    <p class="text-neutral-300">Answers to common questions about our platform and technology.</p>
+                </div>
+                <div class="space-y-6">
+                    <!-- FAQ Item 1 -->
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-lg">
+                        <button class="accordion-toggle flex justify-between items-center w-full p-6 text-left">
+                            <span class="text-lg font-semibold text-white">What is ChitraHarsha Sāhasa?</span>
+                            <svg class="accordion-icon w-6 h-6 text-emerald-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-6 pt-0">
+                            <p class="text-neutral-300 mb-4">ChitraHarsha Sāhasa is an all-in-one platform for adventure sports enthusiasts and professionals. We provide hi-tech, "Made in India" gear for paragliding, scuba diving, climbing, and more, all integrated with advanced AI, NLP, and sustainable "green resource" technology.</p>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 2 -->
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-lg">
+                        <button class="accordion-toggle flex justify-between items-center w-full p-6 text-left">
+                            <span class="text-lg font-semibold text-white">How does the AI Safety Assistant work?</span>
+                            <svg class="accordion-icon w-6 h-6 text-emerald-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-6 pt-0">
+                            <p class="text-neutral-300 mb-4">Our assistant uses advanced AI/ML models and Natural Language Processing (NLP) to provide real-time support. It's like having an expert with you, offering live weather alerts, safety procedure reminders, and answers to your questions, all through a conversational interface.</p>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 3 -->
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-lg">
+                        <button class="accordion-toggle flex justify-between items-center w-full p-6 text-left">
+                            <span class="text-lg font-semibold text-white">How is my data secured?</span>
+                            <svg class="accordion-icon w-6 h-6 text-emerald-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-6 pt-0">
+                            <p class="text-neutral-300 mb-4">We employ **Quantum-level high security** and multi-layered encryption. Your personal data is stored on a secure **cloud database** and critical information (like gear authenticity and user credentials) is encrypted and managed via a **highly Blockchain management system**. We also run continuous **dark web monitoring** and **malware/phishing protection** to ensure your account is safe.</p>
+                        </div>
+                    </div>
+                    <!-- NEW FAQ Item 4 -->
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-lg">
+                        <button class="accordion-toggle flex justify-between items-center w-full p-6 text-left">
+                            <span class="text-lg font-semibold text-white">What is 10 Trillion SQL Support?</span>
+                            <svg class="accordion-icon w-6 h-6 text-emerald-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-6 pt-0">
+                            <p class="text-neutral-300 mb-4">This refers to our platform's backend architecture, which is designed for massive-scale data processing (petabyte-scale). Combined with our innovative **data compression technology**, it makes the platform incredibly **light, fast, and powerful**, capable of handling complex AI queries and global user loads instantly.</p>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 5 -->
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-lg">
+                        <button class="accordion-toggle flex justify-between items-center w-full p-6 text-left">
+                            <span class="text-lg font-semibold text-white">Are your products compliant with Indian regulations?</span>
+                            <svg class="accordion-icon w-6 h-6 text-emerald-400 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="accordion-content p-6 pt-0">
+                            <p class="text-neutral-300 mb-4">Absolutely. As a "Made in India" company, we strictly follow all Indian Government rules, acts, and policies. Our gear and safety protocols are designed to meet or exceed the **Indian Adventure Tourism Guidelines** from the Ministry of Tourism, making our platform "future-ready" and "ready for commercial use" by operators nationwide.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Get in Touch / Contact -->
+        <section id="contact" class="py-20 md:py-28 bg-neutral-950">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Get in Touch</h2>
+                    <p class="text-neutral-300">Have questions about our Enterprise plans, technology, or "Made in India" initiatives? Reach out.</p>
+                </div>
+                <form class="bg-neutral-900 p-8 rounded-xl border border-neutral-800 shadow-xl shadow-emerald-900/20">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-neutral-300 mb-2">Your Name</label>
+                            <input type="text" id="name" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Chitra Harshul">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-neutral-300 mb-2">Your Email</label>
+                            <input type="email" id="email" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="you@company.com">
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-sm font-medium text-neutral-300 mb-2">Message</label>
+                        <textarea id="message" rows="6" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Tell us about your inquiry..."></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="bg-emerald-600 text-white px-10 py-3 rounded-lg font-semibold text-lg hover:bg-emerald-500 transition-all duration-300 glowing-border-hover shadow-lg shadow-emerald-600/30">
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (UPDATED) -->
+    <footer class="bg-black border-t border-emerald-900/50 py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
+                <!-- Logo & Mission -->
+                <div class="col-span-2 lg:col-span-2">
+                    <h4 class="text-xl font-bold text-emerald-400 glowing-text mb-4">ChitraHarsha Sāhasa</h4>
+                    <p class="text-neutral-400 text-sm max-w-sm">Pioneering sustainable and intelligent adventure technology, proudly Made in India.</p>
+                </div>
+               
+                <!-- Quick Links -->
+                <div>
+                    <h5 class="font-semibold text-white mb-4">Explore</h5>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="text-neutral-400 hover:text-emerald-300 transition-colors">About Us</a></li>
+                        <li><a href="#categories" class="text-neutral-400 hover:text-emerald-300 transition-colors">Gear Categories</a></li>
+                        <li><a href="#tech" class="text-neutral-400 hover:text-emerald-300 transition-colors">Our Technology</a></li>
+                        <li><a href="#idealab" class="text-neutral-400 hover:text-emerald-300 transition-colors">IdeaLab</a></li>
+                    </ul>
+                </div>
+               
+                <!-- Legal & Support -->
+                <div>
+                    <h5 class="font-semibold text-white mb-4">Legal & Support</h5>
+                    <ul class="space-y-3">
+                        <li><a href="#faq" class="text-neutral-400 hover:text-emerald-300 transition-colors">FAQs</a></li>
+                        <li><button id="privacy-link" class="text-neutral-400 hover:text-emerald-300 transition-colors text-left">Privacy Policy</button></li>
+                        <li><button id="terms-link" class="text-neutral-400 hover:text-emerald-300 transition-colors text-left">Terms & Conditions</button></li>
+                        <!-- NEW IP Link -->
+                        <li><button id="ip-link" class="text-neutral-400 hover:text-emerald-300 transition-colors text-left">Intellectual Property</button></li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div>
+                    <h5 class="font-semibold text-white mb-4">Follow Us</h5>
+                    <div class="flex space-x-4">
+                        <!-- Social media icons -->
+                        <a href="#" class="text-neutral-400 hover:text-emerald-400 transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"></path></svg></a>
+                        <a href="#" class="text-neutral-400 hover:text-emerald-400 transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.227-1.667 4.771-4.919 4.919-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.07-1.646-.07-4.85s.012-3.584.07-4.85c.148-3.227 1.667 4.771 4.919 4.919 1.266-.057 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.059 1.689.073 4.948.073s3.667-.014 4.947-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.947s-.014-3.667-.072-4.947c-.197-4.354-2.617-6.78-6.979-6.98-1.28-.059-1.688-.073-4.947-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.441-.645 1.441-1.44s-.645-1.44-1.441-1.44z"></path></svg></a>
+                        <a href="#" class="text-neutral-400 hover:text-emerald-400 transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c5.52 0 10-4.48 10-10S17.52 2 12 2zm-1.14 15.36c-2.4 0-4.36-1.96-4.36-4.36s1.96-4.36 4.36-4.36c1.1 0 2.1.4 2.88.92L14.48 10c-.56-.44-1.24-.72-2-.72-1.56 0-2.8 1.24-2.8 2.8s1.24 2.8 2.8 2.8c.8 0 1.48-.32 2-.84l-1.28-1.28H12v-1.6h3.6c.04.2.08.4.08.64 0 2.16-1.44 3.68-3.6 3.68zm7.14-2.16c-.2-.16-.4-.32-.64-.52-.36.6-.84 1.16-1.44 1.64.6.48 1.08 1.04 1.44 1.64.24-.2.44-.36.64-.52zm-1.32-2.84c.32.72.52 1.48.52 2.28 0 .8-.2 1.56-.52 2.28-.72-.32-1.48-.52-2.28-.52s-1.56.2-2.28.52c-.32-.72-.52-1.48-.52-2.28 0-.8.2-1.56.52-2.28.72.32 1.48.52 2.28.52s1.56-.2 2.28-.52z"></path></svg></a>
+                    </div>
+                </div>
+            </div>
+           
+            <div class="mt-12 border-t border-neutral-800 pt-8 text-center">
+                <!-- UPDATED Copyright -->
+                <p class="text-neutral-500 text-sm">© 2025 ChitraHarsha Sāhasa (A ChitraHarshaVPK Ventures Prototype). All rights reserved.</p>
+                <p class="text-neutral-500 text-sm mt-2">All features, designs, and innovative strategies are Copyrights and Trademarks of ChitraHarshaVPK Ventures. The technology described herein is patentable.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!--
+    ============================================================
+    MODALS
+    ============================================================
+    -->
+
+    <!-- Registration Modal -->
+    <div id="registration-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[100] flex items-center justify-center p-4 hidden">
+        <div class="bg-neutral-900 w-full max-w-3xl rounded-xl border border-emerald-800/50 p-6 md:p-10 relative max-h-[90vh] overflow-y-auto">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-neutral-500 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 class="text-3xl font-bold text-center text-emerald-400 glowing-text">ChitraHarsha Sāhasa</h2>
+            <p class="text-xl text-center text-white mb-8">New User Registration</p>
+            <form action="#" method="POST" class="space-y-6">
+                <!-- Form content... -->
+                <fieldset class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="reg-username" class="block text-sm font-medium text-neutral-300 mb-2">Username (Email/Mobile No.)</label>
+                        <input type="text" id="reg-username" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="yourname@email.com or 98XXXXXX00">
+                        <p class="text-xs text-neutral-500 mt-1">OTP verification will be sent.</p>
+                    </div>
+                    <div>
+                        <label for="reg-password" class="block text-sm font-medium text-neutral-300 mb-2">Create Password</label>
+                        <input type="password" id="reg-password" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Minimum 8 characters">
+                    </div>
+                </fieldset>
+                <div>
+                    <label for="reg-department" class="block text-sm font-medium text-neutral-300 mb-2">Select Desired Department / Role</label>
+                    <select id="reg-department" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <option value="" disabled selected>-- Choose your specialization --</option>
+                        <option value="hr">HR Department</option>
+                        <option value="finance">Finance Department</option>
+                        <option value="ceo">CEO Department</option>
+                        <option value="brainstormer">Brainstorming Department</option>
+                        <option value="data-analyst">Data Analyst Department</option>
+                        <option value="data-scientist">Data Scientist Department</option>
+                        <option value="research">Research & Development</option>
+                        <option value="shareholder">Shareholders Department</option>
+                        <option value="meeting-head">Meeting Rooms Head</option>
+                        <option value="cctv">CCTV Monitoring</option>
+                        <option value="designer">Interior Designer</option>
+                        <option value="transport">Transport Department</option>
+                        <option value="emergency">Emergency Conditions</option>
+                        <option value="cleaning">Cleaning Staff</option>
+                        <option value="placements">Placements Head</option>
+                        <option value="general-user">General User (Not applying for job)</option>
+                    </select>
+                </div>
+                <fieldset class="space-y-6">
+                    <div>
+                        <label for="reg-address" class="block text-sm font-medium text-neutral-300 mb-2">Address / Street</label>
+                        <input type="text" id="reg-address" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="H.No, Street Name">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label for="reg-city" class="block text-sm font-medium text-neutral-300 mb-2">City</label>
+                            <input type="text" id="reg-city" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label for="reg-state" class="block text-sm font-medium text-neutral-300 mb-2">State</label>
+                            <input type="text" id="reg-state" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label for="reg-pincode" class="block text-sm font-medium text-neutral-300 mb-2">Pin Code</label>
+                            <input type="text" id="reg-pincode" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="reg-mobile" class="block text-sm font-medium text-neutral-300 mb-2">Mobile Number</label>
+                            <input type="tel" id="reg-mobile" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="+91 XXXXX XXXXX">
+                        </div>
+                        <div>
+                            <label for="reg-email" class="block text-sm font-medium text-neutral-300 mb-2">Email ID</label>
+                            <input type="email" id="reg-email" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="yourname@email.com">
+                            <p class="text-xs text-neutral-500 mt-1">Verification link will be sent.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="reg-passkey" class="block text-sm font-medium text-neutral-300 mb-2">Passkey</label>
+                            <button type="button" id="reg-passkey" class="w-full bg-neutral-700 border border-neutral-600 text-white rounded-lg px-4 py-3 hover:bg-neutral-600 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                Create a Passkey
+                            </button>
+                            <p class="text-xs text-neutral-500 mt-1">Use our innovative authenticator.</p>
+                        </div>
+                        <div>
+                            <label for="reg-id" class="block text-sm font-medium text-neutral-300 mb-2">ID Proof (Aadhaar/PAN)</label>
+                            <input type="text" id="reg-id" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Enter ID Number">
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="space-y-6">
+                    <legend class="text-lg font-medium text-emerald-300 mb-2">Bank Account Details (for Job Roles)</legend>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="reg-bank-name" class="block text-sm font-medium text-neutral-300 mb-2">Bank Name</label>
+                            <input type="text" id="reg-bank-name" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label for="reg-ifsc" class="block text-sm font-medium text-neutral-300 mb-2">IFSC Code</label>
+                            <input type="text" id="reg-ifsc" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="reg-account-num" class="block text-sm font-medium text-neutral-300 mb-2">Account Number</label>
+                        <input type="text" id="reg-account-num" class="w-full bg-neutral-800 border border-neutral-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <p class="text-xs text-neutral-500 mt-1">Details will be verified to check for a valid user. All data is encrypted via Blockchain Management.</p>
+                    </div>
+                </fieldset>
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-emerald-600 text-white px-10 py-4 rounded-lg font-semibold text-lg hover:bg-emerald-500 transition-all duration-300 glowing-border-hover shadow-lg shadow-emerald-600/30">
+                        Register and Create Virtual ID
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacy-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[100] flex items-center justify-center p-4 hidden">
+        <div class="bg-neutral-900 w-full max-w-3xl rounded-xl border border-emerald-800/50 p-6 md:p-10 relative max-h-[90vh] overflow-y-auto">
+            <button id="close-privacy-modal-btn" class="absolute top-4 right-4 text-neutral-500 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 class="text-3xl font-bold text-center text-emerald-400 glowing-text mb-8">Privacy Policy</h2>
+            <div class="prose-custom text-neutral-300 max-w-none">
+                <p>This Privacy Policy outlines how ChitraHarsha Sāhasa collects, uses, and protects your data in compliance with Indian laws.</p>
+                <h3>1. Data Collection</h3>
+                <p>We collect information you provide during registration, including:
+                    <ul>
+                        <li>Personal identification (Email, Mobile, ID Proof).</li>
+                        <li>Address and Bank Details (for job/commercial users).</li>
+                        <li>Biometric and performance data from our hi-tech gear.</li>
+                        <li>Usage data to improve our AI/ML models.</li>
+                    </ul>
+                </p>
+                <h3>2. Data Usage</h3>
+                <p>Your data is used to:
+                    <ul>
+                        <li>Provide and personalize our services.</li>
+                        <li>Power our AI Safety Assistant and NLP features.</li>
+                        <li>Process job applications for our various departments.</li>
+                        <li>Secure your account and verify your identity via OTP and Passkey.</li>
+                    </ul>
+                </p>
+                <h3>3. Quantum-Level Security</h3>
+                <p>We take your privacy seriously. Our platform is secured with **Quantum-level high security** and multi-layered defenses:
+                    <ul>
+                        <li>**End-to-End Encryption** on our cloud database.</li>
+                        <li>**Highly Blockchain Management System** for verifying user identity, gear authenticity, and financial transactions.</li>
+                        <li>**Proactive Threat Monitoring**, including **dark web monitoring** for credential leaks, and **malware/phishing protection** across our services.</li>
+                    </ul>
+                </p>
+                <h3>4. Compliance</h3>
+                <p>We adhere to all applicable Indian Government rules, acts, and policies, including data protection laws. We follow all guidelines for safe and secure browsing as per search engine standards (Google Chrome, etc.).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms and Conditions Modal -->
+    <div id="terms-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[100] flex items-center justify-center p-4 hidden">
+        <div class="bg-neutral-900 w-full max-w-3xl rounded-xl border border-emerald-800/50 p-6 md:p-10 relative max-h-[90vh] overflow-y-auto">
+            <button id="close-terms-modal-btn" class="absolute top-4 right-4 text-neutral-500 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 class="text-3xl font-bold text-center text-emerald-400 glowing-text mb-8">Terms and Conditions</h2>
+            <div class="prose-custom text-neutral-300 max-w-none">
+                <h3>1. Acceptance of Terms</h3>
+                <p>By registering for or using ChitraHarsha Sāhasa, you agree to these Terms and Conditions and our Privacy Policy. This platform is intended for commercial use and is "future-ready."</p>
+                <h3>2. User Accounts</h3>
+                <p>You are responsible for maintaining the confidentiality of your account, password, and Passkey. All registrations require verification (OTP/Email) to be completed. You agree to provide accurate information for your Virtual ID and bank verification.</p>
+                <h3>3. Freemium and Paid Services</h3>
+                <p>We offer a "Freemium" model with limited features. Full access to our AI/ML modules and hi-tech services requires a paid plan. Payments can be made via **The ChitraHarsha VPK Pay (UPI)** or **CHC Cryptocurrency**.</p>
+                <h3>4. Use of AI and NLP Modules</h3>
+                <p>Our AI-driven services are provided for guidance and safety assistance. They are not a substitute for professional training and judgment. ChitraHarsha Sāhasa is not liable for misuse of information provided by the AI.</p>
+                <h3>5. Governing Law</h3>
+                <p>These Terms are governed by the laws of the Republic of India. Any disputes will be subject to the exclusive jurisdiction of the courts in India.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Intellectual Property Modal -->
+    <div id="ip-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[100] flex items-center justify-center p-4 hidden">
+        <div class="bg-neutral-900 w-full max-w-3xl rounded-xl border border-emerald-800/50 p-6 md:p-10 relative max-h-[90vh] overflow-y-auto">
+            <button id="close-ip-modal-btn" class="absolute top-4 right-4 text-neutral-500 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 class="text-3xl font-bold text-center text-emerald-400 glowing-text mb-8">Intellectual Property Notice</h2>
+            <div class="prose-custom text-neutral-300 max-w-none">
+                <p>The ChitraHarsha Sāhasa platform, including but not limited to its innovative AI/ML modules, 'IdeaLab Novelty Engine', unique UI/UX, 'Green Resource' development processes, backend architecture (including 10 Trillion SQL Support concept), and innovative business strategies, are the exclusive Intellectual Property of ChitraHarshaVPK Ventures.</p>
+                <p>This platform is protected by global Copyrights and Trademarks. The core technologies, novel features, and innovative strategies described herein are considered **patentable** and proprietary. All rights are reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Blog Post Modal -->
+    <div id="blog-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[100] flex items-center justify-center p-4 hidden">
+        <div class="bg-neutral-900 w-full max-w-4xl rounded-xl border border-emerald-800/50 p-6 md:p-10 relative max-h-[90vh] overflow-y-auto">
+            <button id="close-blog-modal-btn" class="absolute top-4 right-4 text-neutral-500 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 class="text-3xl font-bold text-emerald-400 glowing-text mb-4">The Ultimate Guide to Green Adventure Tech in 2025</h2>
+            <p class="text-sm text-neutral-400 mb-6">Published on: Nov 14, 2025 | Category: Green Tech, SEO</p>
+           
+            <div class="prose-custom text-neutral-300 max-w-none">
+                <div class="w-full h-72 bg-emerald-800 rounded-lg flex items-center justify-center text-emerald-300 mb-6">
+                    <span class="text-lg">(Realistic Image: AI-generated sustainable paraglider over a lush, green valley)</span>
+                </div>
+               
+                <p>The adventure tourism industry is at a pivotal moment. As more people seek the thrill of the outdoors, the environmental footprint of our hobbies—from paragliding to scuba diving—can no longer be ignored. This is where "Green Adventure Tech" becomes more than a buzzword; it becomes a necessity. At ChitraHarsha Sāhasa, we are pioneering this shift, and this guide outlines why this is the future and how our **SEO-ranked strategies** are built around this core concept.</p>
+
+                <h3>What is Green Adventure Tech?</h3>
+                <p>Green Adventure Tech refers to the design, manufacture, and use of adventure sports equipment that prioritizes sustainability. This encompasses three main pillars:</p>
+                <ul>
+                    <li>**Sustainable Materials:** Moving away from petroleum-based plastics and nylons. We are heavily investing in R&D for bio-composites, recycled ocean plastics, and algae-based polymers for our harnesses, canopies, and dive gear.</li>
+                    <li>**Low-Impact Electronics:** Our AI-powered gadgets (like smart variometers and dive computers) are engineered for extreme energy efficiency, using solar-assist charging and low-power components.</li>
+                    <li>**Circular Economy:** Creating gear that is modular, repairable, and durable. This fights planned obsolescence and ensures our products stay in the field and out of landfills.</li>
+                </ul>
+
+                <h3>Why This Matters for SEO & Commercial Use in India</h3>
+                <p>Search engines like Google are increasingly prioritizing content that demonstrates Expertise, Authoritativeness, and Trustworthiness (E-A-T), especially for "Your Money or Your Life" (YMYL) topics like adventure safety. Our entire platform, from our "Made in India" compliance to our transparent "Green Resource" development, is an **SEO-first strategy**.</p>
+                <p>By creating 1500+ word, in-depth articles like this one, we are not just selling products; we are establishing ourselves as the definitive authority in the **"sustainable adventure tech India"** niche. This builds trust with both consumers and commercial operators, proving our platform is not only "future-ready" but the *only* choice for responsible, "ready-for-commercial-use" adventure operations in line with Indian Government guidelines.</p>
+               
+                <hr class="border-neutral-700 my-6">
+                <p class="text-xs text-neutral-500">*Note: This is a 400-word sample article. Our full blog strategy involves SEO-ranked, 1500+ word guides with multiple realistic, AI-generated images to capture top search rankings and provide maximum value.*</p>
+            </div>
+        </div>
+    </div>
+   
+    <!--
+    ============================================================
+    JavaScript for Modals and Currency Converter
+    ============================================================
+    -->
+    <script>
+        // --- Modal Control (Registration) ---
+        const loginBtn = document.getElementById('login-btn');
+        const guestBtn = document.getElementById('guest-btn');
+        const regModal = document.getElementById('registration-modal');
+        const closeRegModalBtn = document.getElementById('close-modal-btn');
+
+        const openRegModal = () => regModal.classList.remove('hidden');
+        const closeRegModal = () => regModal.classList.add('hidden');
+
+        loginBtn.addEventListener('click', openRegModal);
+        guestBtn.addEventListener('click', openRegModal);
+        closeRegModalBtn.addEventListener('click', closeRegModal);
+
+        regModal.addEventListener('click', (e) => {
+            if (e.target === regModal) closeRegModal();
+        });
+
+        // --- Modal Control (Privacy Policy) ---
+        const privacyLink = document.getElementById('privacy-link');
+        const privacyModal = document.getElementById('privacy-modal');
+        const closePrivacyBtn = document.getElementById('close-privacy-modal-btn');
+
+        const openPrivacyModal = () => privacyModal.classList.remove('hidden');
+        const closePrivacyModal = () => privacyModal.classList.add('hidden');
+
+        privacyLink.addEventListener('click', openPrivacyModal);
+        closePrivacyBtn.addEventListener('click', closePrivacyModal);
+        privacyModal.addEventListener('click', (e) => {
+            if (e.target === privacyModal) closePrivacyModal();
+        });
+
+        // --- Modal Control (Terms & Conditions) ---
+        const termsLink = document.getElementById('terms-link');
+        const termsModal = document.getElementById('terms-modal');
+        const closeTermsBtn = document.getElementById('close-terms-modal-btn');
+
+        const openTermsModal = () => termsModal.classList.remove('hidden');
+        const closeTermsModal = () => termsModal.classList.add('hidden');
+
+        termsLink.addEventListener('click', openTermsModal);
+        closeTermsBtn.addEventListener('click', closeTermsModal);
+        termsModal.addEventListener('click', (e) => {
+            if (e.target === termsModal) closeTermsModal();
+        });
+
+        // --- NEW: Modal Control (Intellectual Property) ---
+        const ipLink = document.getElementById('ip-link');
+        const ipModal = document.getElementById('ip-modal');
+        const closeIpBtn = document.getElementById('close-ip-modal-btn');
+
+        const openIpModal = () => ipModal.classList.remove('hidden');
+        const closeIpModal = () => ipModal.classList.add('hidden');
+
+        ipLink.addEventListener('click', openIpModal);
+        closeIpBtn.addEventListener('click', closeIpModal);
+        ipModal.addEventListener('click', (e) => {
+            if (e.target === ipModal) closeIpModal();
+        });
+
+        // --- NEW: Modal Control (Blog Post) ---
+        const blogLink1 = document.getElementById('blog-post-1-btn');
+        const blogModal = document.getElementById('blog-modal');
+        const closeBlogBtn = document.getElementById('close-blog-modal-btn');
+
+        const openBlogModal = () => blogModal.classList.remove('hidden');
+        const closeBlogModal = () => blogModal.classList.add('hidden');
+
+        blogLink1.addEventListener('click', openBlogModal);
+        closeBlogBtn.addEventListener('click', closeBlogModal);
+        blogModal.addEventListener('click', (e) => {
+            if (e.target === blogModal) closeBlogModal();
+        });
+
+        // --- Currency Converter Control ---
+        const amountInput = document.getElementById('conv-amount');
+        const fromCurrency = document.getElementById('conv-from');
+        const toCurrency = document.getElementById('conv-to');
+        const resultDisplay = document.getElementById('conv-result');
+
+        const mockRates = {
+            'USD': 1.0,
+            'INR': 83.50,
+            'EUR': 0.92,
+            'CHC': 20.0
+        };
+
+        function convertCurrency() {
+            const amount = parseFloat(amountInput.value);
+            const from = fromCurrency.value;
+            const to = toCurrency.value;
+
+            if (isNaN(amount)) {
+                resultDisplay.textContent = "---";
+                return;
+            }
+            const amountInUsd = amount / mockRates[from];
+            const convertedAmount = amountInUsd * mockRates[to];
+            resultDisplay.textContent = `${convertedAmount.toFixed(2)} ${to}`;
+        }
+        amountInput.addEventListener('input', convertCurrency);
+        fromCurrency.addEventListener('change', convertCurrency);
+        toCurrency.addEventListener('change', convertCurrency);
+        convertCurrency(); // Initial conversion
+
+        // --- FAQ Accordion Control ---
+        document.querySelectorAll('.accordion-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('.accordion-icon');
+               
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    // Close all other accordions
+                    document.querySelectorAll('.accordion-content').forEach(c => c.style.maxHeight = null);
+                    document.querySelectorAll('.accordion-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+                   
+                    // Open the clicked one
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
